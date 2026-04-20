@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Travel CRM</h2>
+
+<input id="company" placeholder="Company"><br>
+<input id="client" placeholder="Client"><br>
+<input id="destination" placeholder="Destination"><br>
+<input id="hotel" placeholder="Hotel"><br>
+<input id="transport" placeholder="Transport"><br>
+<input id="price" placeholder="Price"><br>
+
+<div id="days">
+  <textarea placeholder="Day 1"></textarea>
+</div>
+
+<br>
+
+<button onclick="addDay()">Add Day</button>
+<button onclick="saveData()">Save</button>
+<button onclick="loadData()">Load</button>
+<button onclick="updateData()">Update</button>
+<button onclick="deleteData()">Delete</button>
+
+<div id="output"></div>
+
+<script>
+
+// ADD DAY
+function addDay() {
+  const t = document.createElement("textarea");
+  t.placeholder = "Next Day";
+  document.getElementById("days").appendChild(t);
+}
+
+// GET DATA
+function getData() {
+  return {
+    company: company.value,
+    client: client.value,
+    destination: destination.value,
+    hotel: hotel.value,
+    transport: transport.value,
+    price: price.value,
+    days: Array.from(document.querySelectorAll("#days textarea")).map(d => d.value)
+  };
+}
+
+// SAVE
+function saveData() {
+  localStorage.setItem("crmData", JSON.stringify(getData()));
+  alert("Saved ✅");
+}
+
+// LOAD
+function loadData() {
+  const data = JSON.parse(localStorage.getItem("crmData"));
+
+  if (!data) {
+    alert("No data found");
+    return;
+  }
+
+  company.value = data.company;
+  client.value = data.client;
+  destination.value = data.destination;
+  hotel.value = data.hotel;
+  transport.value = data.transport;
+  price.value = data.price;
+
+  document.getElementById("days").innerHTML = "";
+
+  data.days.forEach(d => {
+    const t = document.createElement("textarea");
+    t.value = d;
+    document.getElementById("days").appendChild(t);
+  });
+
+  alert("Loaded ✅");
+}
+
+// UPDATE
+function updateData() {
+  localStorage.setItem("crmData", JSON.stringify(getData()));
+  alert("Updated ✅");
+}
+
+// DELETE
+function deleteData() {
+
+  if (!confirm("Delete all data?")) return;
+
+  localStorage.removeItem("crmData");
+
+  company.value = "";
+  client.value = "";
+  destination.value = "";
+  hotel.value = "";
+  transport.value = "";
+  price.value = "";
+
+  document.getElementById("days").innerHTML =
+    '<textarea placeholder="Day 1"></textarea>';
+
+  alert("Deleted ✅");
+}
+
+</script>
+
+</body>
+</html>
