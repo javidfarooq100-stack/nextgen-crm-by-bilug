@@ -1,0 +1,9 @@
+/** Landing pages for Instagram and ads. Links with ?utm_campaign=... are tracked too. */
+export const CAMPAIGNS = [
+  { slug: "instagram", nav: "From Instagram", category: "", art: "dal", title: "Saw our reel? Here is the price for your dates.", text: "Tell us when you are coming and who is with you. You get a day-by-day plan with three prices, on this page, in about two minutes.", trip: "family", seo: "Kashmir Tour Package from Instagram" },
+  { slug: "honeymoon", nav: "Honeymoon offers", category: "honeymoon", art: "dal", title: "Kashmir honeymoon packages", text: "Start on a houseboat on Dal Lake, then head for Gulmarg and Pahalgam with a private cab for the two of you.", trip: "honeymoon", seo: "Kashmir Honeymoon Packages and Offers" },
+  { slug: "family", nav: "Family packages", category: "family", art: "pahalgam", title: "Kashmir family tour packages", text: "We price every child by age, so you know before you book who needs a bed and who stays free.", trip: "family", seo: "Kashmir Family Tour Packages" },
+  { slug: "group", nav: "Group trips", category: "group", art: "sonmarg", title: "Kashmir group trips", text: "From eight friends to a full Tempo Traveller. One plan, one price per person, one team to call.", trip: "group", seo: "Kashmir Group Tour Packages" },
+  { slug: "cab", nav: "Cab booking", category: "", art: "gulmarg", title: "Kashmir cab booking", text: "Airport pickups, day trips and cabs for your whole stay, with local drivers.", trip: "", seo: "Kashmir Cab Booking and Taxi Service" },
+  { slug: "customized", nav: "Customized holidays", category: "", art: "gulmarg", title: "Customized Kashmir tour packages", text: "Pick the places, hotels, meals and vehicle. We build the plan around your choices and price it at once.", trip: "family", seo: "Customized Kashmir Tour Packages" },
+];

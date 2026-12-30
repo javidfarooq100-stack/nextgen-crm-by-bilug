@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Colours come from a shikara on Dal Lake: deep water, painted yellow canopy, red trim to match the logo, mist. */
+@theme {
+  --color-ink: #10302f;
+  --color-lake: #1b5a58;
+  --color-reed: #47716c;
+  --color-mist: #dce8e5;
+  --color-snow: #f4f8f7;
+  --color-canopy: #ffc52e;
+  --color-canopy-deep: #f0ae00;
+  --color-chinar: #d00000;
+  --color-wa: #0b7a43;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-display: var(--font-eczar), Georgia, serif;
+}
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; text-wrap: balance; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-xl; }
+  :focus-visible { outline: 3px solid var(--color-canopy-deep); outline-offset: 2px; border-radius: 4px; }
+  button, summary, label:has(input), select { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn, .btn-main, .btn-dark, .btn-line, .btn-wa { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center text-lg leading-tight font-semibold transition-colors disabled:opacity-60; }
+  .btn-main { @apply bg-canopy text-ink hover:bg-canopy-deep; }
+  .btn-dark { @apply bg-ink text-white hover:bg-lake; }
+  .btn-line { @apply border-2 border-ink/25 bg-white text-ink hover:border-ink; }
+  .btn-wa { @apply bg-wa text-white hover:bg-ink; }
+  .field { @apply block min-h-12 w-full rounded-lg border border-reed/60 bg-white px-3 py-2 text-lg text-ink placeholder:text-reed; }
+  .lbl { @apply mb-1 block font-semibold; }
+  .hint { @apply text-base text-reed; }
+  .link { @apply font-semibold underline decoration-canopy-deep decoration-2 underline-offset-4 hover:text-lake; }
+  .choice { @apply flex min-h-12 items-center gap-3 rounded-lg border border-reed/50 bg-white px-3 py-2 text-lg leading-snug has-checked:border-ink has-checked:bg-mist has-checked:ring-1 has-checked:ring-ink has-focus-visible:outline-3 has-focus-visible:outline-canopy-deep; }
+  .choice input { @apply size-5 shrink-0 accent-ink outline-none; }
+  .err { @apply rounded-lg border border-chinar bg-chinar/5 px-4 py-3 font-semibold text-chinar; }
+  .boat { animation: drift 9s ease-in-out infinite alternate; }
+}
+@keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
