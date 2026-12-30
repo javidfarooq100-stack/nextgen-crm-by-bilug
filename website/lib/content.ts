@@ -8,6 +8,8 @@ export const DEFAULT_CONTENT = {
   phone2: "7889408220",
   email: "bilugtourtravels1121@gmail.com",
   instagram: "",
+  address: "Near Dal Lake, Boulevard Road, Dalgate, Srinagar, Jammu & Kashmir 190001",
+  gstin: "01CMSPM8548P1Z4",
   inclusions: "Stay in the hotels and houseboat listed, or similar\nMeals as per the meal plan chosen\nTransport as listed in the quotation\nActivities priced in the quotation\nHelp on the phone from our Srinagar team during the trip",
   exclusions: "Airfare and train fare\nEntry tickets, pony rides and guides unless listed\nLocal union cabs in Pahalgam, Sonmarg and Gulmarg unless listed\nLunch, snacks and drinks outside the meal plan\nCosts caused by weather, road closures or strikes\nTips and personal expenses",
   terms: "This quotation is an estimate. Rooms, vehicles and prices are confirmed only after our team checks availability.\nIf a listed hotel is full, we offer one of the same class.\nThe order of sightseeing can change with weather, traffic and local orders.\nEvery adult must carry original photo ID.\nPayment and cancellation terms are shared in writing before you confirm.",

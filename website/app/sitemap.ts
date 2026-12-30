@@ -6,5 +6,5 @@ import { siteUrl } from "@/lib/enquiries";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { packages } = await getCatalog();
-  return ["", "/packages", "/plan", "/cabs", ...CATEGORIES.map((c) => `/tours/${c[0]}`), ...packages.map((p) => `/packages/${p.slug}`), ...CAMPAIGNS.map((c) => `/offers/${c.slug}`), "/terms", "/privacy"].map((p) => ({ url: siteUrl() + p }));
+  return ["", "/packages", "/plan", "/cabs", "/b2b-dmc", ...CATEGORIES.map((c) => `/tours/${c[0]}`), ...packages.map((p) => `/packages/${p.slug}`), ...CAMPAIGNS.map((c) => `/offers/${c.slug}`), "/terms", "/privacy"].map((p) => ({ url: siteUrl() + p }));
 }

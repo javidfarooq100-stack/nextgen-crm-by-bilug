@@ -36,7 +36,7 @@ npm run dev
 3. **Set up the database.** On a computer, put the same `DATABASE_URL` in `.env.local`, then run `npm run db:migrate` and `npm run admin:create`.
 4. **Enter your rates** in `/admin`, in this order: Settings (margin and tax), Hotels and houseboats, Vehicles, Routes and fares, Activities. The overview lists what is still missing.
 5. **Test on the Vercel address** before touching the domain. Compare a few quotations with ones you worked out by hand.
-6. **Domain.** Save a copy of the present website first. Then add `kashmirtourpackages.info` in Vercel and change the DNS records it shows you. Leave any MX records alone; they carry email.
+6. **Domain.** The present website is on Netlify. Leave that Netlify project in place as a fallback. Add `kashmirtourpackages.info` in Vercel and change the DNS records it shows you. Leave any MX records alone; they carry email. Old addresses redirect to the matching new pages (`next.config.ts`).
 7. Submit `https://kashmirtourpackages.info/sitemap.xml` in Google Search Console.
 
 ## Email alerts

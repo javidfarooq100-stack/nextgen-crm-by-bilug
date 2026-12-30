@@ -21,11 +21,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <Logo full />
             <p className="mt-4 text-xl font-semibold">Bilu G Travels Kashmir</p>
             <p>Your Trusted Local Travel Partner</p>
-            <p className="mt-4 text-mist">Director: Mr. Javid Farooq<br />Srinagar, Jammu &amp; Kashmir, India</p>
+            <p className="mt-4 text-mist">Director: Mr. Javid Farooq<br />{c.address}{c.gstin && <><br />GSTIN: {c.gstin}</>}</p>
             <p className="mt-4"><a className="hover:underline" href={`tel:+91${c.phone1}`}>{c.phone1}</a>, <a className="hover:underline" href={`tel:+91${c.phone2}`}>{c.phone2}</a><br /><a className="break-all hover:underline" href={`mailto:${c.email}`}>{c.email}</a>{c.instagram && <><br /><a className="hover:underline" href={`https://www.instagram.com/${c.instagram}`}>Instagram: @{c.instagram}</a></>}</p>
           </div>
           <nav aria-label="Packages"><p className="font-semibold">Packages</p><ul className="mt-3 space-y-1.5 text-mist">{CATEGORIES.slice(0, 9).map(([k, n]) => <li key={k}><Link className="hover:underline" href={`/tours/${k}`}>{k === "stranger-trips" ? n : `${n} packages`}</Link></li>)}</ul></nav>
-          <nav aria-label="More"><p className="font-semibold">More</p><ul className="mt-3 space-y-1.5 text-mist">{CAMPAIGNS.map((x) => <li key={x.slug}><Link className="hover:underline" href={`/offers/${x.slug}`}>{x.nav}</Link></li>)}<li><Link className="hover:underline" href="/terms">Terms</Link></li><li><Link className="hover:underline" href="/privacy">Privacy</Link></li></ul></nav>
+          <nav aria-label="More"><p className="font-semibold">More</p><ul className="mt-3 space-y-1.5 text-mist">{CAMPAIGNS.map((x) => <li key={x.slug}><Link className="hover:underline" href={`/offers/${x.slug}`}>{x.nav}</Link></li>)}<li><Link className="hover:underline" href="/b2b-dmc">For travel agents</Link></li><li><Link className="hover:underline" href="/terms">Terms</Link></li><li><Link className="hover:underline" href="/privacy">Privacy</Link></li></ul></nav>
         </div>
       </footer>
       <StickyCta wa={wa} />

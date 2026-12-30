@@ -18,7 +18,7 @@ export default async function Home() {
   const main = PLACES.filter((p) => !p.offbeat), off = PLACES.filter((p) => p.offbeat);
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "TravelAgency", name: "Bilu G Travels Kashmir", url: siteUrl(), telephone: `+91${c.phone1}`, email: c.email, slogan: "Your Trusted Local Travel Partner", address: { "@type": "PostalAddress", addressLocality: "Srinagar", addressRegion: "Jammu and Kashmir", addressCountry: "IN" }, areaServed: "Kashmir" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "TravelAgency", name: "Bilu G Travels Kashmir", url: siteUrl(), telephone: `+91${c.phone1}`, email: c.email, slogan: "Your Trusted Local Travel Partner", address: { "@type": "PostalAddress", streetAddress: "Boulevard Road, Near Dal Lake", postalCode: "190001", addressLocality: "Srinagar", addressRegion: "Jammu and Kashmir", addressCountry: "IN" }, areaServed: "Kashmir" }} />
 
       <section className="relative bg-lake">
         <div className="relative h-[33rem] overflow-hidden md:h-[36rem]">
@@ -51,7 +51,7 @@ export default async function Home() {
         <ul className="mt-8 flex flex-wrap gap-2">{CATEGORIES.map(([k, n]) => <li key={k}><Link href={`/tours/${k}`} className="inline-flex min-h-11 items-center rounded-lg bg-mist px-4 text-lg font-semibold hover:bg-canopy">{n}</Link></li>)}</ul>
       </section>
 
-      <section className="bg-snow py-14">
+      <section id="places" className="scroll-mt-16 bg-snow py-14">
         <div className="wrap">
           <h2>Where you will go</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -92,7 +92,7 @@ export default async function Home() {
 
       <section id="about" className="scroll-mt-20 bg-canopy py-14">
         <div className="wrap grid items-center gap-8 md:grid-cols-[1.6fr_1fr]">
-          <div><h2>A local team in Srinagar</h2><p className="mt-4 max-w-2xl text-xl leading-relaxed">{c.about}</p></div>
+          <div><h2>A local team in Srinagar</h2><p className="mt-4 max-w-2xl text-xl leading-relaxed">{c.about}</p><p className="mt-4 text-lg font-semibold">{c.address}</p></div>
           <div className="grid gap-3"><a className="btn-wa" href={waLink(waNumber(c), "Hello Bilu G Travels Kashmir, I would like to talk to a travel expert.")}><WaIcon /> Chat with our Kashmir travel expert</a><a className="btn-dark" href={`tel:+91${c.phone1}`}>Call {c.phone1}</a></div>
         </div>
       </section>
