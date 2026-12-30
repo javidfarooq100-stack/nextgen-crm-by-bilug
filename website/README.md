@@ -56,6 +56,10 @@ Check with Meta before using 6006070550 for the API: a number in the normal What
 
 Pages under `/offers/` are made for campaigns: `instagram`, `honeymoon`, `family`, `group`, `cab`, `customized`. Add a tag to tell reels apart, such as `/offers/instagram?utm_campaign=gulmarg-reel`. The admin overview shows enquiries for each tag.
 
+## Competitor prices
+
+Admin, "Competitor prices" holds what other companies advertise, with the web page and the date it was checked. It is for staff only and the quotation engine never reads it. The prices themselves are kept out of this public repository: add them in the admin, or run the private `competitor-rates.sql` file in the Supabase SQL editor after `npm run db:migrate`.
+
 ## Hotel supplier APIs
 
 None is connected, and the site does not claim live availability. Checked December 2026:

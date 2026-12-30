@@ -5,7 +5,7 @@ import { Scene } from "@/components/Scene";
 import { PackageCard, WaIcon } from "@/components/site/bits";
 import { QuickStart } from "@/components/site/QuickStart";
 import { CAMPAIGNS } from "@/lib/campaigns";
-import { waLink, waNumber } from "@/lib/content";
+import { placePhoto, waLink, waNumber } from "@/lib/content";
 import { getCatalog, packagePrice } from "@/lib/data";
 
 type P = { params: Promise<{ campaign: string }> };
@@ -20,7 +20,7 @@ export default async function Offer({ params }: P) {
   return (
     <>
       <section className="bg-lake text-white">
-        <Scene art={x.art} image={cat.content.heroImage} className="h-52 w-full md:h-80" />
+        <Scene art={x.art} image={placePhoto(cat.content, x.art) || cat.content.heroImage} className="h-52 w-full md:h-80" />
         <div className="wrap py-8">
           <h1 className="max-w-3xl text-4xl md:text-5xl">{x.title}</h1><p className="mt-3 mb-6 max-w-2xl text-xl">{x.text}</p>
           {cab ? <Link href="/cabs" className="btn-main">Check cab fares</Link> : <QuickStart type={x.trip} />}

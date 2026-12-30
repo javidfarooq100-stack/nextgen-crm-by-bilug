@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { db } from "./db";
-import { DEFAULT_CONTENT, type Content } from "./content";
+import { DEFAULT_CONTENT, placePhoto, type Content } from "./content";
 import { quoteTour, type Catalog, type Pricing } from "./engine";
 import { addDays, todayIST } from "./constants";
 import type { Trip } from "./schema";
@@ -28,11 +28,14 @@ const load = unstable_cache(async () => {
     q`select id,name,place,trip,quote,rating from testimonials where published order by sort, id`, q`select * from settings`,
   ]);
   const get = (k: string) => settings.find((s) => s.key === k)?.value ?? {};
+  const content: Content = { ...DEFAULT_CONTENT, ...get("content") };
+  // An offbeat package keeps its drawing until it has its own photograph, so nobody is shown the wrong valley.
+  const pictured = packages.map((p) => ({ ...p, image: p.image || (p.categories.includes("offbeat") ? "" : placePhoto(content, p.art)) }));
   return JSON.parse(JSON.stringify({
-    seasons, stays, stayRates, vehicles, vehicleRates, routes, routeFares, activities, packages, testimonials,
-    pricing: { ...DEFAULT_PRICING, ...get("pricing") }, content: { ...DEFAULT_CONTENT, ...get("content") },
+    seasons, stays, stayRates, vehicles, vehicleRates, routes, routeFares, activities, packages: pictured, testimonials,
+    pricing: { ...DEFAULT_PRICING, ...get("pricing") }, content,
   })) as Catalog & Settings & { packages: Package[]; testimonials: Testimonial[] };
-}, ["catalog-v1", DB_KEY], { tags: [TAG], revalidate: 300 });
+}, ["catalog-v2", DB_KEY], { tags: [TAG], revalidate: 300 });
 export const getCatalog = cache(load);
 
 /** A package as a trip for two adults in one room. */

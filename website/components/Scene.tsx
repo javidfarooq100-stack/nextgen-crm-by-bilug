@@ -73,7 +73,7 @@ const ART: Record<string, () => React.ReactElement> = { dal: Dal, gulmarg: Gulma
 
 export function Scene({ art, image, alt = "", className = "", position = art === "dal" ? "xMidYMax" : "xMidYMid" }: { art: string; image?: string; alt?: string; className?: string; position?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  if (image) return <img src={image} alt={alt} loading="lazy" className={`object-cover ${className}`} />;
+  if (image) return <img src={image} alt={alt} loading="lazy" className={`object-cover object-[50%_70%] ${className}`} />;
   const Art = ART[art] ?? Dal;
   return <svg viewBox="0 0 1200 600" preserveAspectRatio={`${position} slice`} className={className} aria-hidden="true"><Art /></svg>;
 }

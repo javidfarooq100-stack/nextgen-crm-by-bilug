@@ -9,7 +9,7 @@ export default async function B2b() {
   const { content: c } = await getCatalog();
   return (
     <>
-      <Scene art="sonmarg" className="h-48 w-full md:h-80" />
+      <Scene art="sonmarg" image={c.photoSonmarg} alt="Sonmarg" className="h-48 w-full md:h-80" />
       <div className="wrap max-w-4xl py-10 text-lg">
         <h1 className="text-4xl md:text-5xl">Kashmir ground handling for travel agents</h1>
         <p className="mt-4 text-xl leading-relaxed">Send us your client&apos;s dates and we arrange the stay, vehicles and drivers in Kashmir. You deal with your client; we look after them on the ground.</p>

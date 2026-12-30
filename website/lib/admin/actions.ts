@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { login, logout, requireAdmin } from "../auth";
 import { STATUSES } from "../constants";
-import { DEFAULT_CONTENT } from "../content";
+import { DEFAULT_CONTENT, PHOTOS } from "../content";
 import { TAG, getCatalog } from "../data";
 import { db } from "../db";
 import type { Quote } from "../engine";
@@ -80,7 +80,7 @@ export async function saveSettings(_: State, f: FormData): Promise<State> {
     const pricing = { marginPercent: num("marginPercent", 200), cabMarginPercent: num("cabMarginPercent", 200), taxPercent: num("taxPercent", 50), validDays: Math.min(60, Math.max(1, Math.round(Number(f.get("validDays")) || 7))) };
     const content = Object.fromEntries(Object.keys(DEFAULT_CONTENT).map((k) => [k, String(f.get(k) ?? "").trim().slice(0, 5000)]));
     if (!/^\d{10}$/.test(content.phone1)) throw new Error("The WhatsApp number must be 10 digits.");
-    if (content.heroImage && !content.heroImage.startsWith("/media/")) throw new Error("Upload the photograph with the button.");
+    if (["heroImage", ...Object.values(PHOTOS)].some((k) => content[k] && !content[k].startsWith("/media/"))) throw new Error("Upload the photograph with the button.");
     if (content.instagram && !/^[\w.]{1,30}$/.test(content.instagram)) throw new Error("Enter the Instagram name without @ or a link.");
     if (content.gaId && !/^G-[A-Z0-9]+$/.test(content.gaId)) throw new Error("The Google Analytics ID looks like G-ABC123.");
     if (content.metaPixelId && !/^\d{5,20}$/.test(content.metaPixelId)) throw new Error("The Meta Pixel ID is numbers only.");

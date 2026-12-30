@@ -3,6 +3,10 @@ export const DEFAULT_CONTENT = {
   heroTitle: "Discover Kashmir – Your Dream Holiday Starts Here",
   heroText: "Customized Kashmir Tour Packages, Hotels, Houseboats and Private Cabs at the Best Local Prices.",
   heroImage: "",
+  photoDal: "",
+  photoGulmarg: "",
+  photoPahalgam: "",
+  photoSonmarg: "",
   about: "BILU G TRAVELS KASHMIR is a destination management company based in Srinagar. We plan the trip, book the rooms and houseboats, and send our own drivers. You deal with one local team from the first message to the drop at the airport.",
   phone1: "6006070550",
   phone2: "7889408220",
@@ -17,6 +21,8 @@ export const DEFAULT_CONTENT = {
   metaPixelId: "",
 };
 export type Content = typeof DEFAULT_CONTENT;
+export const PHOTOS = { dal: "photoDal", gulmarg: "photoGulmarg", pahalgam: "photoPahalgam", sonmarg: "photoSonmarg" } as const;
+export const placePhoto = (c: Content, art: string) => (art in PHOTOS ? c[PHOTOS[art as keyof typeof PHOTOS]] : "");
 export const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 export const waNumber = (c: Content) => { const d = c.phone1.replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
 export const waLink = (number: string, text: string) => `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;

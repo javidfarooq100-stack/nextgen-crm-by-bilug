@@ -4,7 +4,7 @@ import { Scene } from "@/components/Scene";
 import { JsonLd, PackageCard, WaIcon } from "@/components/site/bits";
 import { QuickStart } from "@/components/site/QuickStart";
 import { CATEGORIES } from "@/lib/constants";
-import { waLink, waNumber } from "@/lib/content";
+import { placePhoto, waLink, waNumber } from "@/lib/content";
 import { getCatalog, packagePrice } from "@/lib/data";
 import { siteUrl } from "@/lib/enquiries";
 import { PLACES } from "@/lib/places";
@@ -57,7 +57,7 @@ export default async function Home() {
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {main.map((p) => (
               <Link key={p.key} href={`/plan?places=${p.key}`} className="block overflow-hidden rounded-xl bg-ink">
-                <Scene art={p.art} className="h-60 w-full md:h-72" />
+                <Scene art={p.art} image={placePhoto(c, p.art)} alt={p.name} className="h-60 w-full md:h-72" />
                 <div className="p-4 text-white"><h3 className="text-2xl">{p.name}</h3><p className="mt-1 text-lg leading-snug">{p.blurb}</p></div>
               </Link>
             ))}
@@ -81,7 +81,7 @@ export default async function Home() {
           <Link href="/plan" className="btn-main mt-7">Book your Kashmir trip</Link>
         </div>
         <div className="overflow-hidden rounded-xl bg-ink text-white">
-          <Scene art="gulmarg" className="h-44 w-full" />
+          <Scene art="gulmarg" image={c.photoGulmarg} alt="Gulmarg" className="h-44 w-full" />
           <div className="p-6"><h2 className="text-2xl md:text-3xl">Only need a cab?</h2><p className="mt-2 text-lg">Airport pickups, Gulmarg and Pahalgam day trips, or a vehicle for your whole stay. From a sedan to a 17-seat Tempo Traveller.</p><Link href="/cabs" className="btn-main mt-5">Check cab fares</Link></div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { CATEGORIES, HOTEL_CATEGORIES, MEAL_PLANS, PICKUPS, STAY_MIXES, TRAVEL_SEASONS } from "../constants";
+import { BASES, CLASSES, SEGMENTS } from "../competitors";
 import { PLACES, ROUTE_POINTS } from "../places";
 
 type Opts = readonly (readonly [string, string, ...string[]])[];
@@ -95,6 +96,18 @@ export const RESOURCES: Record<string, Resource> = {
     table: "testimonials", title: "Testimonials", one: "testimonial", order: "sort, id", list: ["name", "place", "published"], help: "Add only words a real guest gave you permission to use.",
     fields: [{ name: "name", label: "Guest name", type: "text", required: true }, { name: "place", label: "City", type: "text" }, { name: "trip", label: "Trip", type: "text" }, { name: "quote", label: "What they said", type: "long", required: true }, { name: "sort", label: "Order in lists", type: "int", initial: 0 }, { name: "published", label: "Shown to customers", type: "bool", initial: false }],
   },
+  competitors: {
+    table: "competitor_rates", title: "Competitor prices", one: "competitor price", order: "segment, class, price", list: ["company", "item", "segment", "class", "party", "price", "price_to", "basis", "gst", "checked_on"],
+    help: "Staff only. These are prices other companies advertise, for comparison. They never go into your quotations and customers never see them.",
+    fields: [
+      { name: "company", label: "Company", type: "text", required: true }, { name: "item", label: "What they sell", type: "text", required: true },
+      { name: "segment", label: "Compare under", type: "select", options: SEGMENTS, required: true }, { name: "class", label: "Class", type: "select", options: CLASSES, required: true },
+      { name: "party", label: "Group size", type: "text", hint: "Such as: 2 adults, or 6 or more." },
+      { name: "price", label: "Price", type: "money", required: true }, { name: "price_to", label: "Up to", type: "money", hint: "Only if they show a range." },
+      { name: "basis", label: "Price is", type: "select", options: BASES, required: true }, { name: "gst", label: "GST", type: "select", options: [["unknown", "Not stated"], ["extra", "Extra"], ["included", "Included"]], required: true, initial: "unknown" },
+      { name: "source_url", label: "Web page", type: "text", required: true, pattern: "https?://\\S+", hint: "Starts with https://" }, { name: "checked_on", label: "Checked on", type: "date", required: true }, { name: "notes", label: "Notes", type: "long" },
+    ],
+  },
 };
-export const MENU = ["packages", "stays", "vehicles", "routes", "activities", "seasons", "testimonials"];
+export const MENU = ["packages", "stays", "vehicles", "routes", "activities", "seasons", "testimonials", "competitors"];
 export const showValue = (f: Field, v: unknown) => v == null || v === "" ? "–" : f.type === "bool" ? (v ? "Yes" : "No") : f.type === "money" ? "₹" + Number(v).toLocaleString("en-IN") : f.options?.find((o) => o[0] === v)?.[1] ?? String(v);
