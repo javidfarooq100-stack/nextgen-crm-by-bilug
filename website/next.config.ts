@@ -10,7 +10,7 @@ const config: NextConfig = {
     const moved = {
       "/kashmir-tour-packages": "/packages",
       "/kashmir-tour-packages/4-nights-5-days": "/packages/kashmir-on-a-budget",
-      "/kashmir-tour-packages/5-nights-6-days": "/packages/kashmir-family-holiday",
+      "/kashmir-tour-packages/5-nights-6-days": "/packages/classic-kashmir",
       "/kashmir-honeymoon-packages": "/tours/honeymoon",
       "/kashmir-family-packages": "/tours/family",
       "/offbeat-kashmir": "/tours/offbeat",

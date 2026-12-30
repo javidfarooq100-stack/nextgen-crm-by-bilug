@@ -3,6 +3,8 @@ import { useState } from "react";
 import { HOTEL_CATEGORIES, PICKUPS, TRAVEL_SEASONS, inr } from "@/lib/constants";
 import { PackageCard, type Priced } from "./bits";
 
+/** The price on the card, so the filter agrees with what people see. */
+const shownPrice = (p: Priced) => p.from_price ?? p.price.perPerson;
 const BUDGETS = [10000, 15000, 20000, 30000, 50000];
 const NIGHTS: [string, string, number, number][] = [["1-3", "Up to 3 nights", 1, 3], ["4-5", "4 or 5 nights", 4, 5], ["6-21", "6 nights or more", 6, 21]];
 export function PackageBrowser({ packages }: { packages: Priced[] }) {
@@ -10,9 +12,9 @@ export function PackageBrowser({ packages }: { packages: Priced[] }) {
   const pick = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => set({ ...f, [k]: e.target.value });
   const range = NIGHTS.find((n) => n[0] === f.nights);
   const shown = packages.filter((p) =>
-    (!f.budget || (p.price.perPerson != null && p.price.perPerson <= Number(f.budget))) && (!range || (p.nights >= range[2] && p.nights <= range[3])) && (!f.hotel || p.hotel_category === f.hotel) &&
+    (!f.budget || (shownPrice(p) != null && shownPrice(p)! <= Number(f.budget))) && (!range || (p.nights >= range[2] && p.nights <= range[3])) && (!f.hotel || p.hotel_category === f.hotel) &&
     (!f.guests || (Number(f.guests) >= p.min_guests && Number(f.guests) <= p.max_guests)) && (!f.season || p.seasons.includes(f.season)) && (!f.start || p.start_from === f.start));
-  const priced = packages.some((p) => p.price.perPerson != null);
+  const priced = packages.some((p) => shownPrice(p) != null);
   const starts = PICKUPS.filter(([k]) => packages.some((p) => p.start_from === k));
   const Sel = ({ k, label, any, opts }: { k: keyof typeof f; label: string; any: string; opts: readonly (readonly [string, string])[] }) => <label><span className="lbl">{label}</span><select className="field" value={f[k]} onChange={pick(k)}><option value="">{any}</option>{opts.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>;
   return (

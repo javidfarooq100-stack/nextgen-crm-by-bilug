@@ -31,7 +31,7 @@ function read(f: Field, form: FormData): unknown {
   if (["int", "money", "season", "vehicle"].includes(f.type)) {
     const n = Number(raw);
     if (!Number.isInteger(n)) throw new Error(`${f.label} must be a whole number.`);
-    const min = f.type === "money" ? 0 : (f.min ?? -1e6), max = f.type === "money" ? 1e7 : (f.max ?? 1e6);
+    const min = f.type === "money" ? (f.min ?? 0) : (f.min ?? -1e6), max = f.type === "money" ? 1e7 : (f.max ?? 1e6);
     if (n < min || n > max) throw new Error(`${f.label} must be between ${min} and ${max}.`);
     return n;
   }

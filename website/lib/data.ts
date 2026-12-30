@@ -8,7 +8,7 @@ import { quoteTour, type Catalog, type Pricing } from "./engine";
 import { addDays, todayIST } from "./constants";
 import type { Trip } from "./schema";
 
-export type Package = { id: number; slug: string; title: string; summary: string; categories: string[]; nights: number; start_from: string; hotel_category: string; stay_mix: string; meal_plan: string; vehicle: string; destinations: string[]; seasons: string[]; min_guests: number; max_guests: number; art: string; image: string };
+export type Package = { id: number; slug: string; title: string; summary: string; categories: string[]; nights: number; start_from: string; hotel_category: string; stay_mix: string; meal_plan: string; vehicle: string; destinations: string[]; seasons: string[]; min_guests: number; max_guests: number; art: string; image: string; from_price: number | null; from_note: string };
 export type Testimonial = { id: number; name: string; place: string; trip: string; quote: string; rating: number | null };
 export type Settings = { pricing: Pricing & { validDays: number }; content: Content };
 
@@ -35,7 +35,7 @@ const load = unstable_cache(async () => {
     seasons, stays, stayRates, vehicles, vehicleRates, routes, routeFares, activities, packages: pictured, testimonials,
     pricing: { ...DEFAULT_PRICING, ...get("pricing") }, content,
   })) as Catalog & Settings & { packages: Package[]; testimonials: Testimonial[] };
-}, ["catalog-v2", DB_KEY], { tags: [TAG], revalidate: 300 });
+}, ["catalog-v3", DB_KEY], { tags: [TAG], revalidate: 300 });
 export const getCatalog = cache(load);
 
 /** A package as a trip for two adults in one room. */

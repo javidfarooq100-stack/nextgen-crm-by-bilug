@@ -18,7 +18,7 @@ export function PackageCard({ p }: { p: Priced }) {
         <p className="mt-1 text-lg font-semibold text-lake">{plural(p.nights, "night")}, {p.nights + 1} days</p>
         <p className="mt-2 text-lg leading-snug">{p.summary}</p>
         <p className="hint mt-2">{p.destinations.map((d) => place(d)?.name).join(", ")}. {categoryName(p.hotel_category)} stays.</p>
-        <p className="mt-auto pt-4 text-lg">{p.price.perPerson != null ? <><span className="text-2xl font-bold">{inr(p.price.perPerson)}</span> per person</> : <span className="font-semibold underline decoration-canopy-deep decoration-2 underline-offset-4">Get the price for your dates</span>}</p>
+        <p className="mt-auto pt-4 text-lg">{p.from_price ? <>From <span className="text-2xl font-bold">{inr(p.from_price)}</span> per person{p.from_note && <span className="hint block">{p.from_note}</span>}</> : p.price.perPerson != null ? <><span className="text-2xl font-bold">{inr(p.price.perPerson)}</span> per person</> : <span className="font-semibold underline decoration-canopy-deep decoration-2 underline-offset-4">Get the price for your dates</span>}</p>
       </div>
     </article>
   );

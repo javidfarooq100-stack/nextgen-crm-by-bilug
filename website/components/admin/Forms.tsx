@@ -42,7 +42,7 @@ function Input({ f, value, lists }: { f: Field; value: unknown; lists: Lists }) 
     <label className={f.type === "long" ? "col-span-full block" : "block"}><span className="lbl">{f.label}{f.type === "money" && " (₹)"}</span>
       {opts ? <select name={f.name} className="field" defaultValue={String(v)}>{opts.map((o) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>
         : f.type === "long" ? <textarea name={f.name} rows={3} className="field" defaultValue={String(v)} />
-          : <input name={f.name} className="field" defaultValue={String(v)} type={f.type === "date" ? "date" : ["int", "money"].includes(f.type) ? "number" : "text"} min={f.type === "money" ? 0 : f.min} max={f.max} />}
+          : <input name={f.name} className="field" defaultValue={String(v)} type={f.type === "date" ? "date" : ["int", "money"].includes(f.type) ? "number" : "text"} min={f.type === "money" ? (f.min ?? 0) : f.min} max={f.max} />}
       {f.hint && <span className="hint">{f.hint}</span>}</label>
   );
 }
